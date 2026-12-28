@@ -1,336 +1,302 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>Becoming — 2027–2036</title>
-<style>
-:root {
-  --bg:#fff; --ink:#171b18; --green:#1e3932; --green-light:#e9eeeb;
-  --red:#c01630; --line:#e2e4e1; --muted:#6d736f;
-  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f3f4f2;color:var(--ink);font:14px/1.55 var(--font);-webkit-font-smoothing:antialiased;word-break:keep-all}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-button:disabled{opacity:.35;cursor:default}
-h1,h2,h3,p{margin:0}
-[hidden]{display:none!important}
-.app{max-width:480px;margin:auto;background:var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative}
-.header{min-height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.10em;white-space:nowrap}
-.mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--green);color:var(--green);font-size:18px;font-weight:800;letter-spacing:-.06em}
-.page-no{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:550}
-.main{flex:1;display:flex;flex-direction:column;padding:25px 22px 18px}
-.page{flex:1;display:flex;flex-direction:column;animation:enter .2s ease-out}
-@keyframes enter{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.title-block{margin-bottom:23px}
-.kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:750;margin-bottom:5px}
-h1{font-size:30px;line-height:1.22;letter-spacing:-.065em;font-weight:780}
-h2{font-size:29px;line-height:1.25;letter-spacing:-.06em;font-weight:760}
-.subtitle{color:var(--muted);font-size:13px;margin-top:8px;letter-spacing:-.015em}
-.home .title-block{margin-bottom:19px}
-.home-year{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.home-year h1{font-size:clamp(34px,10.5vw,48px);font-weight:760;letter-spacing:-.075em;line-height:1.05;color:var(--green);font-variant-numeric:tabular-nums}
-.age-range{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
-.home .subtitle{margin-top:7px;font-size:14px;color:var(--ink);font-weight:550}
-.map{display:grid;gap:3px;border-top:1px solid var(--line);padding-top:7px}
-.phase{display:grid;grid-template-columns:80px minmax(0,1fr);gap:3px}
-.phase-title{background:#f2f4f1;border-left:3px solid #8da099;display:flex;flex-direction:column;justify-content:center;padding:8px 6px 8px 8px;gap:2px}
-.phase-title b{font-size:11px;line-height:1.3;font-weight:750;color:var(--green)}
-.phase-title span{font-size:10px;line-height:1.3;color:var(--muted)}
-.phase:nth-child(1) .phase-title{border-color:var(--green);background:var(--green-light)}
-.phase:nth-child(2) .phase-title{border-color:#71877d}
-.phase:nth-child(3) .phase-title{border-color:#9caa9f}
-.phase:nth-child(4) .phase-title{border-color:#171b18;background:#f0f0ee}
-.years{display:grid;gap:2px}
-.year{display:grid;grid-template-columns:47px minmax(0,1fr) 34px;align-items:center;gap:4px;min-height:31px;padding:6px 8px;text-align:left;background:#f6f7f5;position:relative;line-height:1.25}
-.year .num{font-size:14px;font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.year .goal{font-size:12px;letter-spacing:-.025em}
-.year .age{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.year:hover{background:var(--green-light)}
-.year.current{background:var(--green);color:white}
-.year.current .age{color:#dbe4df}
-.year.current .num{position:relative}
-.year.current .num:after{content:"";position:absolute;left:38px;top:3px;width:5px;height:5px;background:#f2717d;border-radius:50%}
-.map-note{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;line-height:1.4;color:var(--muted)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
-.home-foot{margin-top:auto;padding-top:20px;font-size:13px;line-height:1.6;font-weight:580;color:var(--green)}
-.home-foot em{font-style:normal;font-weight:750}
-.nav{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;padding:12px 22px max(13px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:white;position:sticky;bottom:0;z-index:10}
-.btn{min-height:48px;border-radius:3px;display:grid;place-items:center;text-align:center;font-weight:650;font-size:14px}
-.btn-prev{border:1px solid var(--line);color:var(--ink)}
-.btn-next{background:var(--green);color:white}
-.btn-next:active{background:#152d26}
-.btn-prev:active{background:#f4f5f3}
-.nav.single{grid-template-columns:1fr}
-.overview .title-block{margin-bottom:19px}
-.overview .subtitle{font-size:14px;color:var(--ink)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
-.metric{padding:10px 6px 12px;text-align:center;background:white}
-.metric strong{font-size:23px;line-height:1.25;font-weight:750;letter-spacing:-.07em;white-space:nowrap;color:var(--green)}
-.metric strong small{font-weight:600;font-size:11px;letter-spacing:-.025em}
-.metric span{display:block;font-size:11px;color:var(--muted);line-height:1.3;margin-top:4px}
-.section-title{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
-.quarters{border-top:1px solid var(--line)}
-.quarter{display:grid;grid-template-columns:55px minmax(0,1fr);gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}
-.qtime{padding-top:2px;position:relative}
-.qtime b{display:block;color:var(--green);font-size:20px;letter-spacing:-.06em;line-height:1.12}
-.qtime span{font-size:11px;color:var(--muted)}
-.qtext h3{font-weight:750;font-size:14px;letter-spacing:-.035em}
-.qtext p{margin-top:3px;color:#4d544f;font-size:12px;line-height:1.5}
-.shortcut{display:flex;gap:5px;margin-top:16px;flex-wrap:wrap}
-.shortcut button{border:1px solid var(--line);border-radius:3px;padding:7px 9px;font-size:11px;font-weight:650;color:var(--green)}
-.shortcut button:hover{background:var(--green-light)}
-.detail .title-block{margin-bottom:28px}
-.detail .subtitle{color:#4d544f;font-size:15px;line-height:1.6;max-width:360px}
-.focus-number{background:var(--green);color:white;padding:20px 18px;border-radius:3px;margin-bottom:28px;min-height:100px;display:flex;flex-direction:column;justify-content:center}
-.focus-number b{font-size:30px;letter-spacing:-.05em;line-height:1.2}
-.focus-number p{font-size:12px;margin-top:6px;color:#e2eae5}
-.detail-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-.detail-list li{padding:15px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:10px minmax(0,1fr);gap:11px;line-height:1.55}
-.detail-list li:before{content:"";width:5px;height:5px;background:var(--green);margin-top:8px}
-.detail-list b{display:block;font-size:14px;letter-spacing:-.025em}
-.detail-list p{color:var(--muted);font-size:12px;margin-top:3px}
-.detail-note{padding-top:21px;font-size:13px;color:var(--green);font-weight:600;line-height:1.6}
-.future .year-big{font-size:54px;font-weight:800;letter-spacing:-.07em;line-height:1;color:var(--green);margin:10px 0 18px}
-.future .title-block{margin-bottom:22px}
-.future h2{font-size:27px}
-.future .detail-note{font-size:12px;color:var(--muted)}
-@media (min-width:481px){
-  body{padding:20px 0}
-  .app{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);border:1px solid var(--line)}
-  .main{padding-inline:28px}.header,.nav{padding-inline:28px}
-  .phase{grid-template-columns:90px 1fr}
-  .year{min-height:34px}
-}
-@media (max-width:360px){
-  .header,.main,.nav{padding-left:17px;padding-right:17px}
-  .phase{grid-template-columns:72px 1fr}
-  .phase-title{padding-left:5px}
-  .year{grid-template-columns:43px minmax(0,1fr) 30px;padding:5px 6px;gap:3px}
-  .year .goal{font-size:11px}
-  .year .num{font-size:13px}
-  .year.current .num:after{left:33px}
-}
-@media (max-height:740px) and (max-width:480px){
-  .header{min-height:48px}
-  .main{padding-top:17px;padding-bottom:12px}
-  .home .title-block{margin-bottom:13px}
-  .home-year h1{font-size:36px}
-  .year{min-height:27px;padding-top:4px;padding-bottom:4px}
-  .home-foot{padding-top:12px;font-size:12px}
-  .map-note{margin-top:8px}
-  .nav{padding-top:9px;padding-bottom:max(9px,env(safe-area-inset-bottom,0px))}
-  .btn{min-height:44px}
-  .overview .title-block{margin-bottom:13px}
-  .metrics{margin-bottom:16px}
-  .quarter{padding:8px 0}
-  .detail .title-block{margin-bottom:18px}
-  .focus-number{min-height:90px;margin-bottom:18px;padding:15px}
-  .detail-list li{padding:12px 0}
-}
-@media(prefers-reduced-motion:reduce){.page{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="style.css">
+  <title>Becoming</title>
+
 </head>
+
 <body>
-<div class="app">
-  <header class="header">
-    <button type="button" class="brand" id="home-btn" aria-label="10년 로드맵으로"><span class="mark">B</span>BECOMING</button>
-    <span class="page-no" id="page-no" aria-live="polite">01 / 07</span>
-  </header>
-  <main class="main" id="main">
-    <section class="page home" data-page="0" aria-labelledby="home-title">
-      <div class="title-block">
-        <p class="kicker">The next ten years</p>
-        <div class="home-year"><h1 id="home-title" tabindex="-1">2027–2036</h1><span class="age-range">41–50세</span></div>
-        <p class="subtitle">나의 다음 10년</p>
-      </div>
-      <div class="map" aria-label="10년의 성장 로드맵">
-        <div class="phase"><div class="phase-title"><b>탐색과<br>검증</b><span>2027–29</span></div><div class="years">
-          <button class="year current" type="button" data-year="2027"><span class="num">2027</span><span class="goal">자기 색의 발견</span><span class="age">41세</span></button>
-          <button class="year" type="button" data-year="2028"><span class="num">2028</span><span class="goal">표현의 확장</span><span class="age">42세</span></button>
-          <button class="year" type="button" data-year="2029"><span class="num">2029</span><span class="goal">재능의 검증</span><span class="age">43세</span></button>
-        </div></div>
-        <div class="phase"><div class="phase-title"><b>선택과<br>집중</b><span>2030–32</span></div><div class="years">
-          <button class="year" type="button" data-year="2030"><span class="num">2030</span><span class="goal">방향 선택</span><span class="age">44세</span></button>
-          <button class="year" type="button" data-year="2031"><span class="num">2031</span><span class="goal">전문성 심화</span><span class="age">45세</span></button>
-          <button class="year" type="button" data-year="2032"><span class="num">2032</span><span class="goal">기반의 정착</span><span class="age">46세</span></button>
-        </div></div>
-        <div class="phase"><div class="phase-title"><b>자기 영역<br>구축</b><span>2033–35</span></div><div class="years">
-          <button class="year" type="button" data-year="2033"><span class="num">2033</span><span class="goal">독자적 작품 세계</span><span class="age">47세</span></button>
-          <button class="year" type="button" data-year="2034"><span class="num">2034</span><span class="goal">세상과 연결</span><span class="age">48세</span></button>
-          <button class="year" type="button" data-year="2035"><span class="num">2035</span><span class="goal">선택권 확대</span><span class="age">49세</span></button>
-        </div></div>
-        <div class="phase"><div class="phase-title"><b>주도권</b><span>2036</span></div><div class="years">
-          <button class="year" type="button" data-year="2036"><span class="num">2036</span><span class="goal">나의 방식으로 살기</span><span class="age">50세</span></button>
-        </div></div>
-      </div>
-      <p class="map-note"><i class="dot"></i><span id="position">2026년 12월 · 2027년을 준비하는 시간</span></p>
-      <p class="home-foot">축적해 온 능력을, <em>이제는 나의 삶을 위해.</em></p>
-    </section>
+  <div class="app">
+    <header class="header">
+      <button type="button" class="brand" id="home-btn" aria-label="10년 로드맵으로"><span
+          class="mark">B</span>BECOMING</button>
+      <span class="page-no" id="page-no" aria-live="polite">01 / 07</span>
+    </header>
+    <main class="main" id="main">
+      <section class="page home" data-page="0" aria-labelledby="home-title">
+        <div class="title-block">
+          <p class="kicker">The next ten years</p>
+          <div class="home-year">
+            <h1 id="home-title" tabindex="-1">2027–2036</h1><span class="age-range">41–50세</span>
+          </div>
+          <p class="subtitle">나의 다음 10년</p>
+        </div>
+        <div class="map" aria-label="10년의 성장 로드맵">
+          <div class="phase">
+            <div class="phase-title"><b>탐색과<br>검증</b><span>2027–29</span></div>
+            <div class="years">
+              <button class="year current" type="button" data-year="2027"><span class="num">2027</span><span
+                  class="goal">자기 색의 발견</span><span class="age">41세</span></button>
+              <button class="year" type="button" data-year="2028"><span class="num">2028</span><span class="goal">표현의
+                  확장</span><span class="age">42세</span></button>
+              <button class="year" type="button" data-year="2029"><span class="num">2029</span><span class="goal">재능의
+                  검증</span><span class="age">43세</span></button>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-title"><b>선택과<br>집중</b><span>2030–32</span></div>
+            <div class="years">
+              <button class="year" type="button" data-year="2030"><span class="num">2030</span><span class="goal">방향
+                  선택</span><span class="age">44세</span></button>
+              <button class="year" type="button" data-year="2031"><span class="num">2031</span><span class="goal">전문성
+                  심화</span><span class="age">45세</span></button>
+              <button class="year" type="button" data-year="2032"><span class="num">2032</span><span class="goal">기반의
+                  정착</span><span class="age">46세</span></button>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-title"><b>자기 영역<br>구축</b><span>2033–35</span></div>
+            <div class="years">
+              <button class="year" type="button" data-year="2033"><span class="num">2033</span><span class="goal">독자적 작품
+                  세계</span><span class="age">47세</span></button>
+              <button class="year" type="button" data-year="2034"><span class="num">2034</span><span class="goal">세상과
+                  연결</span><span class="age">48세</span></button>
+              <button class="year" type="button" data-year="2035"><span class="num">2035</span><span class="goal">선택권
+                  확대</span><span class="age">49세</span></button>
+            </div>
+          </div>
+          <div class="phase">
+            <div class="phase-title"><b>주도권</b><span>2036</span></div>
+            <div class="years">
+              <button class="year" type="button" data-year="2036"><span class="num">2036</span><span class="goal">나의
+                  방식으로 살기</span><span class="age">50세</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="map-note"><i class="dot"></i><span id="position">2026년 12월 · 2027년을 준비하는 시간</span></p>
+        <p class="home-foot">축적해 온 능력을, <em>이제는 나의 삶을 위해.</em></p>
+      </section>
 
-    <section class="page overview" data-page="1" hidden aria-labelledby="overview-title">
-      <div class="title-block"><p class="kicker">2027 · Discovery</p><h2 id="overview-title" tabindex="-1">나만의 색을<br>견고히 하는 해.</h2><p class="subtitle">Finding my own voice.</p></div>
-      <div class="metrics">
-        <div class="metric"><strong>1<small>작품</small></strong><span>매주 그림</span></div>
-        <div class="metric"><strong>8–10<small>h</small></strong><span>주간 창작 목표</span></div>
-        <div class="metric"><strong>300<small>만</small></strong><span>월 저축 목표</span></div>
-      </div>
-      <p class="section-title">2027년의 기점</p>
-      <div class="quarters">
-        <div class="quarter"><div class="qtime"><b>Q1</b><span>1–3월</span></div><div class="qtext"><h3>기반 정비</h3><p>요가 집중 · 창작 루틴 시작 · 공간 정리</p></div></div>
-        <div class="quarter"><div class="qtime"><b>Q2</b><span>4–6월</span></div><div class="qtext"><h3>표현의 확장</h3><p>이사 여부 판단 · 웹사이트와 SNS · 창작 실험</p></div></div>
-        <div class="quarter"><div class="qtime"><b>Q3</b><span>7–9월</span></div><div class="qtext"><h3>자기 색의 발견</h3><p>상반기 작품 분석 · 표현 방식 심화</p></div></div>
-        <div class="quarter"><div class="qtime"><b>Q4</b><span>10–12월</span></div><div class="qtext"><h3>성과와 검증</h3><p>작품 및 외부 반응 검토 · 2028년 방향 설정</p></div></div>
-      </div>
-      <div class="shortcut" aria-label="2027년 영역별 계획">
-        <button type="button" data-jump="2">창작</button><button type="button" data-jump="3">관계</button><button type="button" data-jump="4">직업·경제</button><button type="button" data-jump="5">일상·공간</button><button type="button" data-jump="6">취향·자기다움</button>
-      </div>
-    </section>
+      <section class="page overview" data-page="1" hidden aria-labelledby="overview-title">
+        <div class="title-block">
+          <p class="kicker">2027 · Discovery</p>
+          <h2 id="overview-title" tabindex="-1">나만의 색을<br>견고히 하는 해.</h2>
+          <p class="subtitle">Finding my own voice.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>1<small>작품</small></strong><span>매주 그림</span></div>
+          <div class="metric"><strong>8–10<small>h</small></strong><span>주간 창작 목표</span></div>
+          <div class="metric"><strong>300<small>만</small></strong><span>월 저축 목표</span></div>
+        </div>
+        <p class="section-title">2027년의 기점</p>
+        <div class="quarters">
+          <div class="quarter">
+            <div class="qtime"><b>Q1</b><span>1–3월</span></div>
+            <div class="qtext">
+              <h3>기반 정비</h3>
+              <p>요가 집중 · 창작 루틴 시작 · 공간 정리</p>
+            </div>
+          </div>
+          <div class="quarter">
+            <div class="qtime"><b>Q2</b><span>4–6월</span></div>
+            <div class="qtext">
+              <h3>표현의 확장</h3>
+              <p>이사 여부 판단 · 웹사이트와 SNS · 창작 실험</p>
+            </div>
+          </div>
+          <div class="quarter">
+            <div class="qtime"><b>Q3</b><span>7–9월</span></div>
+            <div class="qtext">
+              <h3>자기 색의 발견</h3>
+              <p>상반기 작품 분석 · 표현 방식 심화</p>
+            </div>
+          </div>
+          <div class="quarter">
+            <div class="qtime"><b>Q4</b><span>10–12월</span></div>
+            <div class="qtext">
+              <h3>성과와 검증</h3>
+              <p>작품 및 외부 반응 검토 · 2028년 방향 설정</p>
+            </div>
+          </div>
+        </div>
+        <div class="shortcut" aria-label="2027년 영역별 계획">
+          <button type="button" data-jump="2">창작</button><button type="button" data-jump="3">관계</button><button
+            type="button" data-jump="4">직업·경제</button><button type="button" data-jump="5">일상·공간</button><button
+            type="button" data-jump="6">취향·자기다움</button>
+        </div>
+      </section>
 
-    <section class="page detail" data-page="2" hidden aria-labelledby="creation-title">
-      <div class="title-block"><p class="kicker">2027 · Creation</p><h2 id="creation-title" tabindex="-1">시각 창작자로.</h2><p class="subtitle">그림을 넘어 나의 관점과 감정을 다양한 방식으로 표현한다.</p></div>
-      <div class="focus-number"><b>Sunday = Creation</b><p>일요일 반나절 6–7시간 · 평일 가능한 만큼 30–60분</p></div>
-      <ul class="detail-list">
-        <li><div><b>매주 그림 한 점</b><p>아이패드 드로잉과 다양한 표현 기법</p></div></li>
-        <li><div><b>시각 창작 실험</b><p>그림, 디자인, 이야기, 코딩을 결합한 작품</p></div></li>
-        <li><div><b>나의 작품을 세상에</b><p>개인 창작 웹사이트 운영 · SNS 활성화</p></div></li>
-        <li><div><b>감각과 사고의 확장</b><p>독서, 문화생활, 새로운 기술과 경험</p></div></li>
-      </ul>
-      <p class="detail-note">준비보다 완성. 결과물로 나의 재능을 확인한다.</p>
-    </section>
+      <section class="page detail" data-page="2" hidden aria-labelledby="creation-title">
+        <div class="title-block">
+          <p class="kicker">2027 · Creation</p>
+          <h2 id="creation-title" tabindex="-1">시각 창작자로.</h2>
+          <p class="subtitle">그림을 넘어 나의 관점과 감정을 다양한 방식으로 표현한다.</p>
+        </div>
+        <div class="focus-number"><b>Sunday = Creation</b>
+          <p>일요일 반나절 6–7시간 · 평일 가능한 만큼 30–60분</p>
+        </div>
+        <ul class="detail-list">
+          <li>
+            <div><b>매주 그림 한 점</b>
+              <p>아이패드 드로잉과 다양한 표현 기법</p>
+            </div>
+          </li>
+          <li>
+            <div><b>시각 창작 실험</b>
+              <p>그림, 디자인, 이야기, 코딩을 결합한 작품</p>
+            </div>
+          </li>
+          <li>
+            <div><b>나의 작품을 세상에</b>
+              <p>개인 창작 웹사이트 운영 · SNS 활성화</p>
+            </div>
+          </li>
+          <li>
+            <div><b>감각과 사고의 확장</b>
+              <p>독서, 문화생활, 새로운 기술과 경험</p>
+            </div>
+          </li>
+        </ul>
+        <p class="detail-note">준비보다 완성. 결과물로 나의 재능을 확인한다.</p>
+      </section>
 
-    <section class="page detail" data-page="3" hidden aria-labelledby="love-title">
-      <div class="title-block"><p class="kicker">2027 · Love</p><h2 id="love-title" tabindex="-1">함께 성장하는 관계.</h2><p class="subtitle">사랑하면서도 각자의 삶을 발전시키는 사람.</p></div>
-      <div class="focus-number"><b>Grow Together.</b><p>서로의 도전과 창작을 응원한다.</p></div>
-      <ul class="detail-list">
-        <li><div><b>현재의 관계를 소중히</b><p>함께하는 시간을 충분히 누리고 서로의 성장을 지지</p></div></li>
-        <li><div><b>미래에 대한 솔직한 대화</b><p>결혼과 가족, 각자가 원하는 삶에 대해 자연스럽게 공유</p></div></li>
-        <li><div><b>새로운 경험과 교류</b><p>피아노, 문화생활을 통해 관계와 시야를 넓히기</p></div></li>
-      </ul>
-      <p class="detail-note">조급함보다 나다운 성장과 건강한 관계.</p>
-    </section>
+      <section class="page detail" data-page="3" hidden aria-labelledby="love-title">
+        <div class="title-block">
+          <p class="kicker">2027 · Love</p>
+          <h2 id="love-title" tabindex="-1">함께 성장하는 관계.</h2>
+          <p class="subtitle">사랑하면서도 각자의 삶을 발전시키는 사람.</p>
+        </div>
+        <div class="focus-number"><b>Grow Together.</b>
+          <p>서로의 도전과 창작을 응원한다.</p>
+        </div>
+        <ul class="detail-list">
+          <li>
+            <div><b>현재의 관계를 소중히</b>
+              <p>함께하는 시간을 충분히 누리고 서로의 성장을 지지</p>
+            </div>
+          </li>
+          <li>
+            <div><b>미래에 대한 솔직한 대화</b>
+              <p>결혼과 가족, 각자가 원하는 삶에 대해 자연스럽게 공유</p>
+            </div>
+          </li>
+          <li>
+            <div><b>새로운 경험과 교류</b>
+              <p>피아노, 문화생활을 통해 관계와 시야를 넓히기</p>
+            </div>
+          </li>
+        </ul>
+        <p class="detail-note">조급함보다 나다운 성장과 건강한 관계.</p>
+      </section>
 
-    <section class="page detail" data-page="4" hidden aria-labelledby="work-title">
-      <div class="title-block"><p class="kicker">2027 · Independence</p><h2 id="work-title" tabindex="-1">나의 삶을 위한 기반.</h2><p class="subtitle">회사를 경제적 안정과 창작을 위한 기반으로 활용한다.</p></div>
-      <div class="focus-number"><b>300만 원 / 월</b><p>회사 재직 기간의 저축 목표</p></div>
-      <ul class="detail-list">
-        <li><div><b>프리랜서 1년 계약</b><p>수입과 창작 시간을 안정적으로 확보</p></div></li>
-        <li><div><b>강남권 이직 가능성</b><p>기회가 된다면 커리어 이동과 남자친구와의 가까운 생활권 검토</p></div></li>
-        <li><div><b>선택의 기준</b><p>커리어·관계와 함께 퇴근 후 창작 시간, 에너지까지 고려</p></div></li>
-      </ul>
-      <p class="detail-note">직업은 나의 삶을 지탱하는 수단이다.</p>
-    </section>
+      <section class="page detail" data-page="4" hidden aria-labelledby="work-title">
+        <div class="title-block">
+          <p class="kicker">2027 · Independence</p>
+          <h2 id="work-title" tabindex="-1">나의 삶을 위한 기반.</h2>
+          <p class="subtitle">회사를 경제적 안정과 창작을 위한 기반으로 활용한다.</p>
+        </div>
+        <div class="focus-number"><b>300만 원 / 월</b>
+          <p>회사 재직 기간의 저축 목표</p>
+        </div>
+        <ul class="detail-list">
+          <li>
+            <div><b>프리랜서 1년 계약</b>
+              <p>수입과 창작 시간을 안정적으로 확보</p>
+            </div>
+          </li>
+          <li>
+            <div><b>강남권 이직 가능성</b>
+              <p>기회가 된다면 커리어 이동과 남자친구와의 가까운 생활권 검토</p>
+            </div>
+          </li>
+          <li>
+            <div><b>선택의 기준</b>
+              <p>커리어·관계와 함께 퇴근 후 창작 시간, 에너지까지 고려</p>
+            </div>
+          </li>
+        </ul>
+        <p class="detail-note">직업은 나의 삶을 지탱하는 수단이다.</p>
+      </section>
 
-    <section class="page detail" data-page="5" hidden aria-labelledby="life-title">
-      <div class="title-block"><p class="kicker">2027 · Lifestyle</p><h2 id="life-title" tabindex="-1">나에게 맞는 일상.</h2><p class="subtitle">건강하고 여유로운 공간과 리듬을 만든다.</p></div>
-      <div class="focus-number"><b>March · Turning Point</b><p>3월까지 요가 집중 · 이후 이사와 일상 재검토</p></div>
-      <ul class="detail-list">
-        <li><div><b>요가와 운동</b><p>1–3월 요가 집중, 이후 활동 일정 재조정</p></div></li>
-        <li><div><b>피아노는 계속</b><p>감정 표현의 도구로 유지 · 학원도 선택지로 고려</p></div></li>
-        <li><div><b>현재 공간을 미니멀하게</b><p>짐을 덜어내고 나에게 필요한 물건과 취향을 찾기</p></div></li>
-        <li><div><b>3월 이후 이사 판단</b><p>창작과 일상, 커리어와 관계에 도움이 되는지 검토</p></div></li>
-      </ul>
-    </section>
+      <section class="page detail" data-page="5" hidden aria-labelledby="life-title">
+        <div class="title-block">
+          <p class="kicker">2027 · Lifestyle</p>
+          <h2 id="life-title" tabindex="-1">나에게 맞는 일상.</h2>
+          <p class="subtitle">건강하고 여유로운 공간과 리듬을 만든다.</p>
+        </div>
+        <div class="focus-number"><b>March · Turning Point</b>
+          <p>3월까지 요가 집중 · 이후 이사와 일상 재검토</p>
+        </div>
+        <ul class="detail-list">
+          <li>
+            <div><b>요가와 운동</b>
+              <p>1–3월 요가 집중, 이후 활동 일정 재조정</p>
+            </div>
+          </li>
+          <li>
+            <div><b>피아노는 계속</b>
+              <p>감정 표현의 도구로 유지 · 학원도 선택지로 고려</p>
+            </div>
+          </li>
+          <li>
+            <div><b>현재 공간을 미니멀하게</b>
+              <p>짐을 덜어내고 나에게 필요한 물건과 취향을 찾기</p>
+            </div>
+          </li>
+          <li>
+            <div><b>3월 이후 이사 판단</b>
+              <p>창작과 일상, 커리어와 관계에 도움이 되는지 검토</p>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-    <section class="page detail" data-page="6" hidden aria-labelledby="identity-title">
-      <div class="title-block"><p class="kicker">2027 · Identity</p><h2 id="identity-title" tabindex="-1">나다움과 여성성.</h2><p class="subtitle">나만의 취향과 색, 매력을 자신 있게 표현한다.</p></div>
-      <div class="focus-number"><b>My Own Taste.</b><p>나를 돌보고 취향을 발견하는 데 시간과 비용을 충분히 지불한다.</p></div>
-      <ul class="detail-list">
-        <li><div><b>나만의 스타일</b><p>패션, 헤어, 메이크업, 실루엣과 태도</p></div></li>
-        <li><div><b>Taste Archive</b><p>예술, 공간, 사물, 문화생활에서 나의 미적 기준 발견</p></div></li>
-        <li><div><b>자신감과 매력</b><p>외적 스타일과 내면의 자신감을 함께 가꾸기</p></div></li>
-        <li><div><b>스스로를 신뢰하기</b><p>나의 판단을 믿고 새로운 경험과 배움을 이어가기</p></div></li>
-      </ul>
-      <p class="detail-note">나의 색깔은 나의 선택으로 만들어진다.</p>
-    </section>
+      <section class="page detail" data-page="6" hidden aria-labelledby="identity-title">
+        <div class="title-block">
+          <p class="kicker">2027 · Identity</p>
+          <h2 id="identity-title" tabindex="-1">나다움과 여성성.</h2>
+          <p class="subtitle">나만의 취향과 색, 매력을 자신 있게 표현한다.</p>
+        </div>
+        <div class="focus-number"><b>My Own Taste.</b>
+          <p>나를 돌보고 취향을 발견하는 데 시간과 비용을 충분히 지불한다.</p>
+        </div>
+        <ul class="detail-list">
+          <li>
+            <div><b>나만의 스타일</b>
+              <p>패션, 헤어, 메이크업, 실루엣과 태도</p>
+            </div>
+          </li>
+          <li>
+            <div><b>Taste Archive</b>
+              <p>예술, 공간, 사물, 문화생활에서 나의 미적 기준 발견</p>
+            </div>
+          </li>
+          <li>
+            <div><b>자신감과 매력</b>
+              <p>외적 스타일과 내면의 자신감을 함께 가꾸기</p>
+            </div>
+          </li>
+          <li>
+            <div><b>스스로를 신뢰하기</b>
+              <p>나의 판단을 믿고 새로운 경험과 배움을 이어가기</p>
+            </div>
+          </li>
+        </ul>
+        <p class="detail-note">나의 색깔은 나의 선택으로 만들어진다.</p>
+      </section>
 
-    <section class="page future" id="future" hidden aria-labelledby="future-title">
-      <p class="kicker" id="future-phase"></p><div class="year-big" id="future-year"></div>
-      <div class="title-block"><h2 id="future-title" tabindex="-1"></h2><p class="subtitle" id="future-subtitle"></p></div>
-      <ul class="detail-list" id="future-list"></ul>
-      <p class="detail-note">잠정적인 방향. 해당 연도가 가까워지면 구체화한다.</p>
-    </section>
-  </main>
-  <nav class="nav single" id="nav" aria-label="페이지 이동">
-    <button type="button" class="btn btn-prev" id="prev" hidden>이전</button>
-    <button type="button" class="btn btn-next" id="next">2027년 계획 보기</button>
-  </nav>
-</div>
-<script>
-const chapters = {
-  2027:{phase:"Discovery",title:"Finding My Own Voice.",subtitle:"나만의 색과 정체성을 견고히 하는 해."},
-  2028:{phase:"Discovery",title:"Beyond the Familiar.",subtitle:"나의 표현 방식을 넓히고 실제 작업으로 연결한다.",items:[["Creative Practice","그림과 디지털 창작을 아우르는 다양한 형식을 실험하고 작품을 꾸준히 공개한다."],["Outside Perspective","외부 피드백과 실제 반응에서 나의 강점과 발전 가능성을 확인한다."],["Life & Love","개인의 시간과 관계를 함께 지켜 가는 생활 방식을 발전시킨다."]]},
-  2029:{phase:"Discovery",title:"Evidence of Growth.",subtitle:"축적된 결과로 다음 단계의 가능성을 검증한다.",items:[["Talent","작품과 성장 과정을 비교해 남다르게 발전한 영역을 찾아낸다."],["Direction","가장 가능성 높은 표현 방식과 창작 프로젝트를 선별한다."],["Foundation","직업과 경제, 관계의 실제 조건을 점검해 다음 시기의 기반을 마련한다."]]},
-  2030:{phase:"Focus",title:"Choose What Matters.",subtitle:"나의 강점이 가장 잘 드러나는 방향을 선택한다.",items:[["Creative Focus","검증된 영역에 더 많은 시간을 쓰고 불필요한 목표는 줄인다."],["Career","전문성과 창작 활동이 서로 도움이 되는 일의 구조를 설계한다."],["Life Design","관계와 개인의 성장에 필요한 생활 조건을 현실적으로 조율한다."]]},
-  2031:{phase:"Focus",title:"Go Deeper.",subtitle:"선택한 영역의 전문성과 표현의 깊이를 더한다.",items:[["Craft","한 단계 높은 기술과 완성도를 목표로 집중해서 작업한다."],["Publication","축적해 온 작품을 시리즈, 출판 또는 디지털 프로젝트로 발전시킨다."],["Rhythm","몰입과 휴식, 소중한 사람과 함께하는 시간의 균형을 지킨다."]]},
-  2032:{phase:"Focus",title:"Build the Ground.",subtitle:"창작과 일상이 안정적으로 공존하는 기반을 만든다.",items:[["Practice","중장기적으로 지속 가능한 작업 환경과 창작 루틴을 정착시킨다."],["Independence","실제 수입과 자산, 시간 여건을 검토해 다음 단계의 선택지를 마련한다."],["Relationship","서로의 미래와 개인의 정체성을 함께 존중하는 관계를 발전시킨다."]]},
-  2033:{phase:"Identity",title:"A World of My Own.",subtitle:"나만의 관점과 색이 담긴 독자적인 작품 세계를 구축한다.",items:[["Own Work","디자인·기술·표현을 결합한 대표 프로젝트를 발전시킨다."],["Voice","작품 전반에서 드러나는 나만의 미적 기준과 관점을 다듬는다."],["Life","창작이 일시적인 프로젝트가 아닌 일상의 일부가 되도록 한다."]]},
-  2034:{phase:"Identity",title:"Connect With the World.",subtitle:"나만의 창작을 외부와 연결한다.",items:[["Audience","작품을 공개하고 함께할 사람, 독자와 관객을 만난다."],["Opportunity","협업과 출판, 전시 등 실제로 가능한 기회를 탐색한다."],["Sustainability","가치와 수익의 가능성을 검증해 지속 가능한 방식으로 이어 간다."]]},
-  2035:{phase:"Identity",title:"More Room to Choose.",subtitle:"축적된 전문성과 창작을 바탕으로 삶의 선택권을 넓힌다.",items:[["Independence","경제적 여건과 실제 성과를 바탕으로 일의 형태를 선택한다."],["Creation","타인의 기대보다 스스로 가치 있다고 판단하는 작업에 집중한다."],["Freedom","건강과 관계, 자신만의 시간을 충분히 누릴 수 있는 삶을 준비한다."]]},
-  2036:{phase:"Freedom",title:"Life on My Own Terms.",subtitle:"나의 방식으로 살아가고, 사랑하며, 계속 창작한다.",items:[["Meaning","내 삶에 의미 있는 일과 사람에게 시간을 사용한다."],["Creative Life","지난 10년의 작업과 기록을 돌아보고 나의 작품 세계를 이어 간다."],["The Next Chapter","50세 이후의 새로운 10년을 지금의 경험과 가능성으로 설계한다."]]}
-};
-const q = selector => document.querySelector(selector);
-const pages = [...document.querySelectorAll("[data-page]")];
-const years = [...document.querySelectorAll("[data-year]")];
-const next = q("#next"), prev = q("#prev"), nav = q("#nav"), pageNo=q("#page-no");
-const future = q("#future");
-const nextLabels = ["2027년 계획 보기","창작 계획","관계 계획","직업·경제 계획","일상·공간 계획","취향·자기다움","10년 로드맵으로"];
-let currentPage = 0, futureMode = false;
-const now=new Date(), actualYear=now.getFullYear(), marker=Math.min(2036,Math.max(2027,actualYear));
-years.forEach(btn=>{
-  const active=Number(btn.dataset.year)===marker;
-  btn.classList.toggle("current",active);
-  if(active)btn.setAttribute("aria-current","date");else btn.removeAttribute("aria-current");
-});
-q("#position").textContent=actualYear<2027?`${actualYear}년 ${now.getMonth()+1}월 · 2027년을 준비하는 시간`:actualYear<=2036?`현재 ${actualYear}년 · ${chapters[actualYear].phase} 단계`:"10년의 기록을 돌아보는 시간";
-function moveToTop(target,focus){
-  window.scrollTo(0,0);
-  if(focus && target)target.focus({preventScroll:true});
-}
-function showPage(index,{focus=true}={}){
-  if(index<0||index>=pages.length)return;
-  currentPage=index;
-  futureMode=false;
-  future.hidden=true;
-  pages.forEach((el,i)=>el.hidden=i!==index);
-  pageNo.textContent=String(index+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0");
-  prev.hidden=index===0;
-  nav.classList.toggle("single",index===0);
-  prev.textContent="이전";
-  next.textContent=nextLabels[index];
-  moveToTop(pages[index].querySelector("h1,h2"),focus);
-}
-function showYear(year){
-  if(year===2027){showPage(1);return}
-  const data=chapters[year];
-  if(!data)return;
-  futureMode=true;
-  pages.forEach(el=>el.hidden=true);
-  future.hidden=false;
-  pageNo.textContent=String(year);
-  q("#future-phase").textContent=data.phase+" · "+(year-1986)+"세";
-  q("#future-year").textContent=year;
-  q("#future-title").textContent=data.title;
-  q("#future-subtitle").textContent=data.subtitle;
-  const list=q("#future-list");list.replaceChildren();
-  data.items.forEach(([title,desc])=>{
-    const li=document.createElement("li"),div=document.createElement("div"),b=document.createElement("b"),p=document.createElement("p");
-    b.textContent=title;p.textContent=desc;div.append(b,p);li.append(div);list.append(li);
-  });
-  prev.hidden=false;prev.textContent="10년 로드맵";nav.classList.remove("single");
-  next.textContent="2027년 계획";
-  moveToTop(q("#future-title"),true);
-}
-prev.addEventListener("click",()=>futureMode?showPage(0):showPage(currentPage-1));
-next.addEventListener("click",()=>futureMode?showPage(1):showPage(currentPage===pages.length-1?0:currentPage+1));
-q("#home-btn").addEventListener("click",()=>showPage(0));
-years.forEach(btn=>btn.addEventListener("click",()=>showYear(Number(btn.dataset.year))));
-document.querySelectorAll("[data-jump]").forEach(btn=>btn.addEventListener("click",()=>showPage(Number(btn.dataset.jump))));
-showPage(0,{focus:false});
-</script>
+      <section class="page future" id="future" hidden aria-labelledby="future-title">
+        <p class="kicker" id="future-phase"></p>
+        <div class="year-big" id="future-year"></div>
+        <div class="title-block">
+          <h2 id="future-title" tabindex="-1"></h2>
+          <p class="subtitle" id="future-subtitle"></p>
+        </div>
+        <ul class="detail-list" id="future-list"></ul>
+        <p class="detail-note">잠정적인 방향. 해당 연도가 가까워지면 구체화한다.</p>
+      </section>
+    </main>
+    <nav class="nav single" id="nav" aria-label="페이지 이동">
+      <button type="button" class="btn btn-prev" id="prev" hidden>이전</button>
+      <button type="button" class="btn btn-next" id="next">2027년 계획 보기</button>
+    </nav>
+  </div>
 </body>
+<script src="script.js"></script>
+
 </html>
